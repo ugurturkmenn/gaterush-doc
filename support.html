@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gate Rush: Crowd Runner — Support / Destek</title>
+  <style>
+    :root {
+      --sky: #5cb8ff;
+      --sky-deep: #2896ff;
+      --yellow: #ffc93c;
+      --yellow-dark: #d99b00;
+      --grass: #55ce4b;
+      --ink: #2b2d42;
+      --muted: #5a647a;
+      --surface: #ffffff;
+      --surface-soft: #f4f8fd;
+      --border: #dce7f5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--sky) 0%, #9fd7ff 42%, #eaf5ff 100%);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 14px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #fff;
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      box-shadow: 0 4px 12px rgba(43, 45, 66, 0.12);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--sky-deep);
+      color: #fff;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 3px solid #fff;
+      border-bottom: 7px solid #cbd9ec;
+      border-radius: 28px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(43, 45, 66, 0.14);
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fff7db;
+      border: 2px solid var(--yellow);
+      color: #9a6300;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 5vw, 36px);
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 0 auto 20px;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    .cta {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--grass);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 13px 24px;
+      border-radius: 18px;
+      border-bottom: 5px solid #2e9929;
+      transition: transform 0.12s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-1px);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-bottom: 5px solid #cbd9ec;
+      border-radius: 24px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: var(--ink);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .info-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .info-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .info-value a {
+      color: var(--sky-deep);
+      text-decoration: none;
+    }
+
+    details {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    details:last-child {
+      margin-bottom: 0;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--sky-deep);
+      flex-shrink: 0;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      margin: 10px 0 2px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    [data-lang="en"] {
+      display: none;
+    }
+
+    body.lang-en [data-lang="tr"] {
+      display: none;
+    }
+
+    body.lang-en [data-lang="en"] {
+      display: block;
+    }
+
+    body.lang-en span[data-lang="en"],
+    body.lang-en a[data-lang="en"] {
+      display: inline-block;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="btn-tr" class="lang-btn active" type="button" onclick="setLang('tr')">TR</button>
+        <button id="btn-en" class="lang-btn" type="button" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="badge">
+        <span data-lang="tr">Resmi Destek Sayfası</span>
+        <span data-lang="en">Official Support</span>
+      </div>
+      <h1>Gate Rush: Crowd Runner</h1>
+      <p class="subtitle" data-lang="tr">
+        Bir sorun mu yaşıyorsun, satın alma hakkında sorunun mu var ya da öneri mi paylaşmak istiyorsun? Sana yardımcı
+        olmak için buradayız.
+      </p>
+      <p class="subtitle" data-lang="en">
+        Having trouble, need help with a purchase, or want to share feedback? We are here to help.
+      </p>
+      <!-- TODO: E-posta adresini kendi destek e-postan ile degistir -->
+      <a class="cta" href="mailto:trkmnyazilim@gmail.com?subject=Gate%20Rush%20Support" data-lang="tr">
+        Ekibine E-posta Gönder
+      </a>
+      <a class="cta" href="mailto:trkmnyazilim@gmail.com?subject=Gate%20Rush%20Support" data-lang="en">
+        Email Support Team
+      </a>
+    </section>
+
+    <section class="card">
+      <h2 data-lang="tr">İletişim Bilgileri</h2>
+      <h2 data-lang="en">Contact Information</h2>
+      <div class="contact-grid">
+        <div class="info-box">
+          <div class="info-label">
+            <span data-lang="tr">Destek E-postası</span>
+            <span data-lang="en">Support Email</span>
+          </div>
+          <div class="info-value">
+            <!-- TODO: Kendi e-posta adresini yaz -->
+            <a href="mailto:trkmnyazilim@gmail.com">trkmnyazilim@gmail.com</a>
+          </div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">
+            <span data-lang="tr">Geliştirici</span>
+            <span data-lang="en">Developer</span>
+          </div>
+          <div class="info-value">TRKMN Yazılım</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">
+            <span data-lang="tr">Yanıt Süresi</span>
+            <span data-lang="en">Response Time</span>
+          </div>
+          <div class="info-value">
+            <span data-lang="tr">Genellikle 24–48 saat içinde</span>
+            <span data-lang="en">Usually within 24–48 hours</span>
+          </div>
+        </div>
+      </div>
+
+      <p style="margin: 14px 0 4px; font-weight: 700; font-size: 14.5px;" data-lang="tr">
+        Daha hızlı çözüm için e-postana şunları eklemeni öneririz:
+      </p>
+      <p style="margin: 14px 0 4px; font-weight: 700; font-size: 14.5px;" data-lang="en">
+        To help us resolve your issue faster, please include:
+      </p>
+      <ul data-lang="tr">
+        <li>Cihaz modelin ve işletim sistemi sürümün (örn. iOS 18 / Android 15)</li>
+        <li>Uygulama sürümü ve karşılaştığın sorunun kısa açıklaması</li>
+        <li>Satın alma sorusuysa Google Play / App Store sipariş numarası</li>
+      </ul>
+      <ul data-lang="en">
+        <li>Your device model and OS version (e.g. iOS 18 / Android 15)</li>
+        <li>App version and a brief description of the issue</li>
+        <li>Order ID from Google Play / App Store if related to a purchase</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 data-lang="tr">Sık Sorulan Sorular</h2>
+      <h2 data-lang="en">Frequently Asked Questions</h2>
+
+      <div data-lang="tr">
+        <details>
+          <summary>Oyun nasıl oynanır?</summary>
+          <p>Parmağını ekranda sağa ve sola sürükleyerek kalabalığını yönlendir. En iyi matematik kapılarını (+, x) seç,
+            engellerden kaç, kafesteki koşucuları kurtar ve finalde rakip boss'u yen.</p>
+        </details>
+        <details>
+          <summary>Satın aldığım formaları nasıl geri yüklerim?</summary>
+          <p>Uygulama içindeki <strong>Ayarlar</strong> veya <strong>Mağaza</strong> ekranından <strong>"Satın Almaları
+              Geri Yükle"</strong> butonuna dokunarak önceki tek seferlik satın almalarını hesabınla eşitleyebilirsin.
+          </p>
+        </details>
+        <details>
+          <summary>Oyun ilerlemem ve dil ayarım nerede saklanıyor?</summary>
+          <p>Seviye ilerlemen, yıldızların, coin'lerin, açtığın karakterler ve kostümler cihazında yerel olarak
+            saklanır. Uygulama güncellemelerinde kayıtların korunur. Dili, sesi ve titreşimi ana menüdeki Ayarlar
+            simgesinden değiştirebilirsin.</p>
+        </details>
+        <details>
+          <summary>İlerlememi nasıl sıfırlarım?</summary>
+          <p>Ana menüdeki <strong>Ayarlar</strong> penceresini açıp <strong>"Oyunu Sıfırla"</strong> butonunu kullanarak
+            tüm yerel kayıtlarını temizleyebilirsin.</p>
+        </details>
+        <details>
+          <summary>Gizlilik ve Veri Güvenliği</summary>
+          <p>Gate Rush: Crowd Runner hesap oluşturma gerektirmez. Oyun kayıtların cihazında saklanır. Satın alma
+            işlemleri yalnızca ilgili mağaza (Google Play / App Store) altyapısı üzerinden güvenli şekilde
+            gerçekleştirilir.</p>
+        </details>
+      </div>
+
+      <div data-lang="en">
+        <details>
+          <summary>How do I play?</summary>
+          <p>Drag left and right to steer your crowd. Pick the best math gates (+, ×), dodge obstacles, rescue caged
+            runners, and defeat the boss crowd at the finish line.</p>
+        </details>
+        <details>
+          <summary>How do I restore my purchases?</summary>
+          <p>Open <strong>Settings</strong> or the <strong>Shop</strong> screen inside the app and tap <strong>"Restore
+              Purchases"</strong> to sync any previous one-time purchases with your store account.</p>
+        </details>
+        <details>
+          <summary>Where is my progress saved?</summary>
+          <p>Your level progress, stars, coins, unlocked characters, and costumes are stored locally on your device and
+            preserved across app updates. You can change language, sound, and haptics from the Settings icon on the Main
+            Menu.</p>
+        </details>
+        <details>
+          <summary>How do I reset my progress?</summary>
+          <p>Open <strong>Settings</strong> from the Main Menu and tap <strong>"Reset Progress"</strong> to clear your
+            local save data.</p>
+        </details>
+        <details>
+          <summary>Privacy &amp; Data Safety</summary>
+          <p>Gate Rush: Crowd Runner does not require creating an account. Game progress is stored locally on your
+            device. Any in-app purchases are processed securely through Google Play or the Apple App Store.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 TRKMN Yazılım · Gate Rush: Crowd Runner (com.trkmnyazilim.gaterush)
+    </footer>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('lang-en', lang === 'en');
+      document.documentElement.lang = lang;
+      document.getElementById('btn-tr').classList.toggle('active', lang === 'tr');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+    if (navigator.language && !navigator.language.toLowerCase().startsWith('tr')) {
+      setLang('en');
+    }
+  </script>
+</body>
+
+</html>
